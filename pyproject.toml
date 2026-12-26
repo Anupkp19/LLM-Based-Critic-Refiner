@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "critic-refiner"
+version = "2.0.0"
+description = "LangChain + OpenAI multi-agent critique-and-refine experiment: rubric vs. no rubric vs. a collaborative critic panel, scored by a blind judge."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain-openai>=1.0,<2",
+    "langchain-core>=1.0,<2",
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "black>=24.0", "ruff>=0.5"]
+
+[project.scripts]
+critic-refiner = "critic_refiner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/critic_refiner"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"src/critic_refiner/prompts" = "critic_refiner/prompts"
+
+[tool.uv]
+dev-dependencies = ["pytest>=8.0", "black>=24.0", "ruff>=0.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+
+
+[tool.black]
+line-length = 110
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
