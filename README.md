@@ -1,4 +1,4 @@
-# critic-refiner v2
+# LLM-Based-Critic-Refiner
 
 A LangChain + OpenAI multi-agent lab that asks one question: **what kind of critic actually makes a design better?**
 
