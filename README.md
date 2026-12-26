@@ -62,8 +62,8 @@ Every model call is a LangChain (LCEL) chain built in `llm/openai_chat.py`:
 prompt = ChatPromptTemplate.from_messages([("system", system_template), ("human", user_template)])
 chain = prompt | ChatOpenAI(model="gpt-5.1", max_retries=5).bind(
     reasoning_effort="high",
-    response_format={"type": "json_object"},   # for agents that must answer in JSON
-    max_completion_tokens=32768,              # includes hidden reasoning tokens
+    response_format={"type": "json_object"},   
+    max_completion_tokens=32768,              
 )
 message = await chain.ainvoke(variables)
 ```
